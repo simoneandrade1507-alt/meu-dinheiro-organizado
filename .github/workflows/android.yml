@@ -24,7 +24,7 @@ jobs:
           unzip -o Meu_Dinheiro_Organizado_Projeto_Inicial.zip -d projeto
 
       - name: Instalar Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Gerar APK
         run: |
