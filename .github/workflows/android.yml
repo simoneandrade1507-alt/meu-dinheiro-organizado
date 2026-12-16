@@ -1,0 +1,41 @@
+
+name: Gerar APK Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extrair projeto
+        run: |
+          unzip -o Meu_Dinheiro_Organizado_Projeto_Inicial.zip -d projeto
+
+      - name: Instalar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Gerar APK
+        run: |
+          cd projeto
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          gradle --version
+          gradle assembleDebug
+
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Meu-Dinheiro-Organizado-APK
+          path: projeto/app/build/outputs/apk/debug/app-debug.apk
+          
