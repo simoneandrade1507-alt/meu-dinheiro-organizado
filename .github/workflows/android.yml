@@ -14,14 +14,14 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configurar Java
-       uses: actions/setup-java@v4
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Extrair projeto
         run: |
-          unzip -o Meu_Dinheiro_Organizado_Projeto_Inicial.zip -d projeto
+         unzip -o Meu_Dinheiro_Organizado_Projeto_Inicial.zip -d projeto
 
       - name: Instalar Android SDK
         uses: android-actions/setup-android@v4
